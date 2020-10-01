@@ -6,6 +6,7 @@
 
 ## Getting started
 
+- Shut down all non-essential applications! Hopefully you only need your browser open with one tab, visual studio, slack and zoom
 - Open Visual Studio
 - Download the source code by going to `File -> Clone Repository`, and enter `https://github.com/rocklan/workshop-performance`, putting it somewhere like `c:\code\workshop-performance` 
 - Open the `c:\code\workshop-performance\src\perf.sln` solution by going `File -> Open -> Project/Solution` and selecting the `c:\code\workshop-performance\src\perf.sln` file
