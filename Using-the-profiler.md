@@ -1,5 +1,3 @@
-# c# high performance code workshop
-
 ## Install the prerequisites
 
 - [Visual Studio 2019](https://visualstudio.microsoft.com/downloads/)
@@ -21,7 +19,7 @@ It should display something like this:
 
 ## Release build
 
-The first step is to setup all of your projects to be a "Release" build. This is so that the code that is being profiled is compiled with optimizations. Go to:
+The first step is to set all of your projects to be a "Release" build. This is so the code that is being profiled is compiled with optimizations. Go to:
 
 `Build -> Configuration Manager -> Release`
 
@@ -31,10 +29,23 @@ And set the "Active solution configuration" to Release, and then set all project
 
 ## Running the profiler
 
-Set "perf1" project to be the default project by right clicking on it in the Solution Explorer, and choosing "Set as Startup Project".
+Go to:
 
-Then go to:
+`Debug -> Performance profiler`
 
-`Debug -> 
+**Uncheck** any existing option (this UI makes no sense!) and check "CPU Usage", and click the gears icon. Enable CPU Profiling, and set the CPU sample rate to 1000 samples per second:
+
+Then click **start**!
+
+The program should take at least 5-10 seconds to execute. If it takes less than than, edit the `Program.cs` file and change this line:
+
+```
+while (peopleWritten < 1000)
+```
+
+Set the number to 5000 and try it again.
+
+
+The first time you run the profiler it often hangs at "Starting diagnostics session" or "Ending diagnostics session". Just hit cancel and try again.
 
 
