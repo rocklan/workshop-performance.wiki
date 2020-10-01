@@ -14,7 +14,7 @@
 
 It should display something like this:
 
-
+![program1 output](https://raw.githubusercontent.com/rocklan/workshop-performance/master/images/output-program1.png)
 
 
 ## Release build
@@ -25,7 +25,7 @@ The first step is to set all of your projects to be a "Release" build. This is s
 
 And set the "Active solution configuration" to Release, and then set all project configurations to be release:
 
-
+![release mode config](https://raw.githubusercontent.com/rocklan/workshop-performance/master/images/release-mode.png)
 
 ## Running the profiler
 
@@ -35,9 +35,13 @@ Go to:
 
 **Uncheck** any existing option (this UI makes no sense!) and check "CPU Usage", and click the gears icon. Enable CPU Profiling, and set the CPU sample rate to 1000 samples per second:
 
-Then click **start**!
+![cpu usage in profiler](https://raw.githubusercontent.com/rocklan/workshop-performance/master/images/cpu-usage.png)
 
-The program should take at least 5-10 seconds to execute. If it takes less than than, edit the `Program.cs` file and change this line:
+Make sure that **Profile Target** is set to "Default Output" and then click **start**!
+
+## Execution time
+
+The program should take at least 5-10 seconds to execute - if it does, skip to the next section tiled "profiler output". If it takes less than 5 seconds, you want to change this because each dotnet application incurs a startup time of 1-2 seconds, and you want the profiler to ignore it. So, if the program executes in under 5 seconds on your machine, edit the `Program.cs` file and change this line:
 
 ```
 while (peopleWritten < 1000)
@@ -45,7 +49,18 @@ while (peopleWritten < 1000)
 
 Set the number to 5000 and try it again.
 
+## Profiler output
 
-The first time you run the profiler it often hangs at "Starting diagnostics session" or "Ending diagnostics session". Just hit cancel and try again.
+The first time you run the profiler it often hangs at "Starting diagnostics session" or "Ending diagnostics session". Just hit cancel and try again. Once successful you should see something like this:
+
+![profiler output](https://raw.githubusercontent.com/rocklan/workshop-performance/master/images/profiler-output1.png)
+
+If you click on the "Filter" dropdown you can uncheck the "Show External Code", and check "Hide Native Code". You'll want to change this later, but in the short term, this makes it easier to see what's going on.
+
+If you click on the "show details" link, you should see the Caller/Callee section:
+
+![caller callee](https://raw.githubusercontent.com/rocklan/workshop-performance/master/images/profiler-caller-callee.png)
+
+If you click on `perf.Program.Main()` and see the message "Source information is not available because PDB's are not loaded", right click on the `perf.Program.Main(System.String[])` line and lcick "Load Module Symbols".  Then scroll down, hopefully you can see what your program is spent doing all it's time! 
 
 
