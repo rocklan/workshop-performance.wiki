@@ -5,3 +5,4 @@
 5. [[Strings|Strings]]
 6. [[Reducing allocations|Reducing allocations]]
 7. [[Parallel foreach loops and Perfmon|Parallel foreach loops and Perfmon]]
+8. [[Benchmark.Net|Benchmark.Net]]
