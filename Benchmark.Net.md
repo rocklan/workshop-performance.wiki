@@ -18,7 +18,7 @@ Update the Assert line to a maximum speed that you're happy with depending on ho
 Assert.Less(resultInMs, 300);
 ```
 
-Now re-run your test and verify that it's passing. Now update the function to run slower:
+Now re-run your test and verify that it's passing. Now open the `StringTests.cs` file (inside `perf9b -> StringTests`) and update the function to run slower:
 
 
 ```c#
@@ -29,4 +29,27 @@ public string ConcatenatePeoplesNames()
 ````
 
 and run the test again. This time it should fail. Congratulation, you've caught a newly introduced performance problem before it hits production! 
+
+Now get this of this line that we just added and the test should pass again.
+
+## Writing a new performance test
+
+Shall we add another test? We need to verify that the `Md5Test.ComputeHashForNames()` doesn't get any slower. Let's add a new test inside the `Tests` class. You can try to write this yourself or copy and do the following:
+
+Open the `StringTests.cs` file and inside the `Tests` class and add the following:
+
+```c#
+[Test]
+public void ComputeHashForNames_Should_Run_Under_200ms()
+{
+    Summary summary = BenchmarkRunner.Run<Md5Test>();
+    double resultInMs = summary.Reports[0].ResultStatistics.Mean / 1000000;
+
+    TestContext.WriteLine("ConcatenatePeoplesNames() took: " + resultInMs);
+
+    Assert.Less(resultInMs, 200);
+}
+````
+
+Run the test and see what results you get. 
 
