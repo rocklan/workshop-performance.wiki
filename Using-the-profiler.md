@@ -68,7 +68,11 @@ Click around and see if you can figure out what's going on.
 
 If you click on `perf.Program.Main()` and see the message "Source information is not available because PDB's are not loaded", right click on the `perf.Program.Main(System.String[])` line and click "Load Module Symbols".  Then scroll down, hopefully you can see what your program is spent doing all it's time! 
 
-While you're here, have a look at the four different views under "Current View":
+Once you have that breakdown, screenshot it and paste it into slack.
+
+## Navigating the profiler
+
+If you're waiting for others to finish, have a look at the four different views under "Current View":
 
 - Caller/Callee provides a nice way to click around your application 
 - Call Tree gives you the wonderful "Expand Hot Path" button
