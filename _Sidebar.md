@@ -3,3 +3,4 @@
 3. [[Exceptions|Exceptions]]
 4. [[Caching|Caching]]
 5. [[Strings|Strings]]
+6. [[Reducing allocations|Reducing allocations]]
