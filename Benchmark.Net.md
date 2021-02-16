@@ -4,7 +4,7 @@ Make sure that the current configuration is set to Release (check the dropdown i
 
 Execute the program by choosing `Debug -> Start Without Debugging`.
 
-How long did the `StringConcat()`, `StringBuilder()` and `DynamicTypes()` functions take? How much memory did they allocate? 
+How long did the `StringConcat()`, `StringBuilder()` and `DynamicTypes()` functions take? How much memory did they allocate? Post your results in Slack.
 
 ## Unit testing performance
 
