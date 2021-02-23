@@ -6,3 +6,4 @@
 6. [[Reducing allocations|Reducing allocations]]
 7. [[Parallel foreach loops and Perfmon|Parallel foreach loops and Perfmon]]
 8. [[Benchmark.Net|Benchmark.Net]]
+9. [[Asp.Net and Hangfire|Asp.Net and Hangfire]]
