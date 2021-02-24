@@ -4,25 +4,7 @@ Make sure that the current configuration is set to Release (check the dropdown i
 
 Execute the program by choosing `Debug -> Start Without Debugging`.
 
-How long did the `StringConcat()` functions take? How much memory did it allocate? Post your results in Slack. Now we need to add an assert statement that verifies if the block of code took longer than we expected. Depending on the result that you found (as everyone's computer runs at a different speed), add the following assert statement at the bottom of the function:
-
-```c#
-[Test]
-public void ConcatenatePeoplesNames_Benchmark()
-{
-    ...
-
-    Assert.Less(resultInMs, 200);
-}
-```
-
-I would also consider renaming the function to something more descriptive:
-
-```c#
-public void ConcatenatePeoplesNames_Should_Run_Under_200ms()
-```
-
-Run the test again and hopefully it will pass! Remember that depending on the speed of the computer your result may vary. So if you're running this on a build server you may get very different results.
+How long did the `StringConcat()` functions take? How much memory did it allocate? Post your results in Slack. 
 
 Let's add two more blocks of code that we want to benchmark, so that we can compare the performance between using string concatenantion and using a string builder, and also using c# dynamic types.
 
@@ -71,7 +53,7 @@ Assert.Less(resultInMs, 300);
 
 Now re-run your test and verify that it's passing. 
 
-Now let's verify that it's working. Let's slow down the function. Open the `StringTests.cs` file (inside `perf9b -> StringTests`) and update the function to run slower:
+Now let's verify that the unit test is working. Let's slow down the function. Open the `StringTests.cs` file (inside `perf9b -> StringTests`) and update the function to run slower:
 
 
 ```c#
